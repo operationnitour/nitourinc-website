@@ -6,3 +6,5 @@
   Cache-Control: public, max-age=604800
 /email/*
   X-Robots-Tag: noindex
+/confirm*
+  X-Robots-Tag: noindex
