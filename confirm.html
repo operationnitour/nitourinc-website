@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Konfirmasi Join Kapal | Nitour Indo Inc.</title>
-<meta property="og:title" content="Konfirmasi Join Kapal | Nitour Indo Inc.">
-<meta property="og:description" content="Cek nama Anda dan konfirmasi ketersediaan join kapal.">
+<title>Joining Confirmation | Nitour Indo Inc.</title>
+<meta property="og:title" content="Joining Confirmation | Nitour Indo Inc.">
+<meta property="og:description" content="Find your name and confirm your availability to join the vessel.">
 <meta property="og:image" content="https://nitourinc.com/img/confirm-share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -46,60 +46,69 @@ select,input,textarea{font:inherit;font-size:16px;padding:12px;border:1px solid 
 <body>
 <header><img src="/img/logo.svg" alt="Nitour Indo Inc." width="189" height="42"></header>
 <main>
- <div id="bad" class="msg" style="display:none"><h2>Link tidak lengkap</h2><p>Link konfirmasi ini rusak atau terpotong. Silakan minta link baru ke tim operasional Nitour di WhatsApp, atau email operation@nitourinc.com.</p></div>
+ <div id="bad" class="msg" style="display:none"><h2>Link incomplete</h2><p>This confirmation link is broken or cut off. Please ask the Nitour operations team for a new link, or email operation@nitourinc.com.</p></div>
 
  <div id="box" style="display:none">
   <div class="card">
-   <small>Konfirmasi join kapal</small>
-   <h1>Apakah Anda siap join?</h1>
-   <div class="row"><div class="ic">&#9875;</div><div><span>Kapal</span><b id="vShip"></b></div></div>
-   <div class="row"><div class="ic">&#128205;</div><div><span>Join di</span><b id="vPort"></b></div></div>
-   <div class="row"><div class="ic">&#128197;</div><div><span>Tanggal join</span><b id="vDate"></b></div></div>
+   <small>Joining confirmation</small>
+   <h1>Are you available to join?</h1>
+   <div class="row"><div class="ic">&#9875;</div><div><span>Vessel</span><b id="vShip"></b></div></div>
+   <div class="row"><div class="ic">&#128205;</div><div><span>Joining port</span><b id="vPort"></b></div></div>
+   <div class="row"><div class="ic">&#128197;</div><div><span>Joining date</span><b id="vDate"></b></div></div>
    <div class="dl" id="vDl"></div>
   </div>
 
   <form id="f" name="crew-confirmation" method="POST" data-netlify="true" netlify-honeypot="company_website">
    <input type="hidden" name="form-name" value="crew-confirmation">
    <p class="hp"><label>Leave empty<input name="company_website" tabindex="-1" autocomplete="off"></label></p>
-   <input type="hidden" name="vessel"><input type="hidden" name="join_port"><input type="hidden" name="join_date"><input type="hidden" name="position">
-   <label>Pilih nama Anda
-    <select name="crew_name" id="who" required><option value="">— Pilih nama —</option></select>
+   <input type="hidden" name="vessel"><input type="hidden" name="join_port"><input type="hidden" name="join_date"><input type="hidden" name="position"><input type="hidden" name="batch">
+   <label>Select your name
+    <select name="crew_name" id="who" required><option value="">— Select your name —</option></select>
    </label>
    <div class="pos" id="posTxt"></div>
    <div>
-    <div style="font-weight:600;font-size:14px;color:var(--navy);margin-bottom:8px">Jawaban Anda</div>
+    <div style="font-weight:600;font-size:14px;color:var(--navy);margin-bottom:8px">Your answer</div>
     <div class="opts">
-     <label class="opt"><input type="radio" name="answer" value="YA - siap join" required> Ya, saya siap join sesuai jadwal</label>
-     <label class="opt"><input type="radio" name="answer" value="TIDAK - tidak bisa join"> Tidak, saya tidak bisa join</label>
-     <label class="opt"><input type="radio" name="answer" value="PERLU BICARA - ada kendala"> Saya perlu bicara dulu (ada kendala)</label>
+     <label class="opt"><input type="radio" name="answer" value="YES - available to join" required> Yes, I am available to join as scheduled</label>
+     <label class="opt"><input type="radio" name="answer" value="NO - not available"> No, I am not available</label>
+     <label class="opt"><input type="radio" name="answer" value="NEED TO DISCUSS"> I need to discuss first</label>
     </div>
    </div>
-   <label>Nomor WhatsApp aktif<input name="whatsapp" type="tel" required placeholder="+62 8xx xxxx xxxx" autocomplete="tel"></label>
-   <label>Catatan (opsional)<textarea name="note" rows="3" placeholder="Misal: tanggal sign-off kapal sekarang, kendala dokumen, dll."></textarea></label>
-   <button class="btn" type="submit" id="go">Kirim konfirmasi</button>
+   <label>Active WhatsApp number<input name="whatsapp" type="tel" required placeholder="+62 8xx xxxx xxxx" autocomplete="tel"></label>
+   <label>Notes (optional)<textarea name="note" rows="3" placeholder="e.g. sign-off date from your current vessel, document issues"></textarea></label>
+   <button class="btn" type="submit" id="go">Send confirmation</button>
    <div class="err" id="err"></div>
   </form>
-  <p class="fee">Nitour Indo Inc. tidak memungut biaya rekrutmen atau penempatan dari pelaut.</p>
+  <p class="fee">Nitour Indo Inc. never charges seafarers recruitment or placement fees.</p>
  </div>
 
- <div id="done" class="msg" style="display:none"><h2>Terima kasih!</h2><p>Konfirmasi Anda sudah terkirim ke tim operasional Nitour. Kami akan menghubungi Anda lewat WhatsApp untuk langkah berikutnya.</p></div>
+ <div id="done" class="msg" style="display:none"><h2>Thank you!</h2><p>Your confirmation has been sent to the Nitour operations team. We will contact you on WhatsApp about the next steps.</p></div>
 </main>
 <script>
 (function(){
  function dec(h){try{var b=h.replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';var bin=atob(b),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return JSON.parse(new TextDecoder().decode(u))}catch(e){return null}}
- function fmt(d){if(!d)return'';var p=d.split('-');if(p.length!==3)return d;var m=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];return +p[2]+' '+m[+p[1]-1]+' '+p[0]}
- var D=dec(location.hash.slice(1));
- if(!D||!D.s||!D.c||!D.c.length){document.getElementById('bad').style.display='block';return}
+ function fmt(d){if(!d)return'';var p=d.split('-');if(p.length!==3)return d;var m=['January','February','March','April','May','June','July','August','September','October','November','December'];return +p[2]+' '+m[+p[1]-1]+' '+p[0]}
+ function b64(x){x=x.replace(/-/g,'+').replace(/_/g,'/');while(x.length%4)x+='=';var s=atob(x),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}
+ function bad(){document.getElementById('bad').style.display='block'}
+ var code=(location.pathname.match(/\/c\/([a-z0-9-]+)/i)||[])[1],key=location.hash.slice(1);
+ if(!code||!key||!window.crypto||!crypto.subtle){bad();return}
+ fetch('/cdata/'+code+'.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+  return crypto.subtle.digest('SHA-256',new TextEncoder().encode(key)).then(function(h){return crypto.subtle.importKey('raw',h,'AES-GCM',false,['decrypt'])})
+  .then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:b64(j.iv)},k,b64(j.ct))})
+  .then(function(p){start(JSON.parse(new TextDecoder().decode(p)))})}).catch(bad);
+ function start(D){
+ if(!D||!D.s||!D.c||!D.c.length){bad();return}
  document.getElementById('box').style.display='block';
  vShip.textContent=D.s;vPort.textContent=D.p||'-';vDate.textContent=fmt(D.d);
- if(D.dl){vDl.style.display='block';vDl.textContent='Mohon jawab paling lambat '+fmt(D.dl)}
- var f=document.getElementById('f');f.vessel.value=D.s;f.join_port.value=D.p||'';f.join_date.value=D.d||'';
+ if(D.dl){vDl.style.display='block';vDl.textContent='Please reply by '+fmt(D.dl)}
+ var f=document.getElementById('f');f.vessel.value=D.s;f.join_port.value=D.p||'';f.join_date.value=D.d||'';f.batch.value=code;
  D.c.forEach(function(r,i){var o=document.createElement('option');o.value=r[0];o.textContent=r[0];o.dataset.pos=r[1]||'';who.appendChild(o)});
- who.addEventListener('change',function(){var o=who.options[who.selectedIndex];f.position.value=o.dataset.pos||'';posTxt.textContent=o.dataset.pos?'Posisi: '+o.dataset.pos:''});
+ who.addEventListener('change',function(){var o=who.options[who.selectedIndex];f.position.value=o.dataset.pos||'';posTxt.textContent=o.dataset.pos?'Position: '+o.dataset.pos:''});
  f.addEventListener('submit',function(e){e.preventDefault();go.disabled=true;err.textContent='';
   fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
-  .then(function(r){if(!r.ok)throw 0;box.style.display='none';done.style.display='block';scrollTo(0,0)})
-  .catch(function(){go.disabled=false;err.textContent='Gagal mengirim. Cek koneksi internet lalu coba lagi.'})});
+  .then(function(r){if(!r.ok)throw 0;document.getElementById('box').style.display='none';document.getElementById('done').style.display='block';scrollTo(0,0)})
+  .catch(function(){go.disabled=false;err.textContent='Sending failed. Check your internet connection and try again.'})});
+ }
 })();
 </script>
 </body>

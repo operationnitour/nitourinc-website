@@ -8,3 +8,8 @@
   X-Robots-Tag: noindex
 /confirm*
   X-Robots-Tag: noindex
+/c/*
+  X-Robots-Tag: noindex
+/cdata/*
+  X-Robots-Tag: noindex
+  Cache-Control: no-store
