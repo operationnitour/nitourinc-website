@@ -50,8 +50,10 @@ p{margin:0}
 header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 24px;max-width:1200px;margin:0 auto}
 .nav img{height:48px;width:auto}
-.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:22px;align-items:center}
-.nav ul a{color:var(--navy);text-decoration:none;font-size:15px;font-weight:500}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:18px;align-items:center}
+.nav ul a{color:var(--navy);text-decoration:none;font-size:14.5px;font-weight:500;white-space:nowrap}
+@media (max-width:1200px) and (min-width:901px){.nav ul{gap:12px}.nav ul a{font-size:13.5px}}
+@media (max-width:1100px) and (min-width:901px){.why{grid-template-columns:repeat(2,1fr)}}
 .nav ul a:hover{color:var(--red)}
 .nav ul a.btn{color:#fff}
 .nav .portal{border:1px solid var(--navy);padding:8px 14px;border-radius:7px}
@@ -81,6 +83,11 @@ header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid 
 .card p{color:var(--body);font-size:16px}
 .dark .card{background:var(--navy2);border-color:#22365E}
 .dark .card p{color:var(--soft)}
+.why{grid-template-columns:repeat(4,1fr)}
+.why .card{padding:24px}
+.why .card h3{font-size:19px}
+.why .card p{font-size:15px}
+.wn{display:block;font:800 26px Archivo,Arial,sans-serif;color:var(--red);margin-bottom:6px}
 .tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .tags span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:15px;font-weight:500}
 .steps{list-style:none;padding:0;margin:44px 0 0;display:grid;grid-template-columns:repeat(5,1fr);gap:22px}
@@ -141,6 +148,7 @@ footer a{color:var(--soft)}
   <button id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
   <ul id="menu">
    <li><a href="#about">About</a></li>
+   <li><a href="#why">Why Nitour</a></li>
    <li><a href="#positions">Positions</a></li>
    <li><a href="#documents">Documents &amp; Visa</a></li>
    <li><a href="#process">How we work</a></li>
@@ -184,6 +192,22 @@ footer a{color:var(--soft)}
    <h2>A trusted Jakarta name in crew supply since 1972.</h2>
    <p class="lead" style="margin-top:18px">From our head office on Jalan Majapahit in Central Jakarta, Nitour Indo Inc. recruits, prepares and deploys Indonesian seafarers for ship owners and operators around the world. Our cruise team brings years of leadership experience in the cruise and maritime industry, and we recruit to each client’s own standards.</p>
    <div class="tags" aria-label="Vessel types"><span>Cruise ships</span><span>River cruises</span><span>Cargo &amp; container</span><span>RoRo &amp; passenger</span><span>Yachts</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="why">
+ <div class="wrap">
+  <span class="eyebrow">Why Nitour</span>
+  <h2>Seven reasons principals work with us.</h2>
+  <div class="cards why">
+   <div class="card rv"><span class="wn">01</span><h3>More than 50 years in crewing</h3><p>Placing Indonesian seafarers on cruise and cargo vessels since 1972, one of the longest-running manning agencies in Jakarta.</p></div>
+   <div class="card rv"><span class="wn">02</span><h3>Certified and accountable</h3><p>MLC 2006 certified (audited by Lloyd’s Register), ISO 9001:2015, and licensed by the Indonesian Ministry of Transportation.</p></div>
+   <div class="card rv"><span class="wn">03</span><h3>Crew who are ready, not just available</h3><p>Every candidate is interviewed, checked for qualifications and sea experience, and medically examined before we propose them.</p></div>
+   <div class="card rv"><span class="wn">04</span><h3>Documents and visas handled in-house</h3><p>Seaman books, STCW certificates and visa applications, including Schengen, are prepared before joining so crew sign on on time.</p></div>
+   <div class="card rv"><span class="wn">05</span><h3>Fast replacements</h3><p>If a selected crew member becomes unavailable, we propose a qualified replacement quickly to keep your joining plan on track.</p></div>
+   <div class="card rv"><span class="wn">06</span><h3>Cruise-experienced crew pool</h3><p>Hotel, deck and engine crew who have already served on cruise vessels, including returning crew who know your fleet.</p></div>
+   <div class="card rv"><span class="wn">07</span><h3>One dedicated contact</h3><p>A single operations contact who answers within one business day, with clear crew tables ready for your records.</p></div>
   </div>
  </div>
 </section>
