@@ -88,6 +88,13 @@ header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid 
 .why .card h3{font-size:19px}
 .why .card p{font-size:15px}
 .wn{display:block;font:800 26px Archivo,Arial,sans-serif;color:var(--red);margin-bottom:6px}
+.igg{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:34px}
+.igg a{display:block;text-decoration:none;color:var(--navy);border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;transition:transform .3s,box-shadow .3s}
+.igg a:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(20,38,74,.12)}
+.igg img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block}
+.igg span{display:block;padding:10px 12px 12px;font-size:14px;font-weight:600;line-height:1.35}
+.igg small{display:block;color:var(--body);font-weight:400;font-size:12.5px;margin-top:3px}
+@media (max-width:900px){.igg{grid-template-columns:repeat(2,1fr)}}
 .tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .tags span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:15px;font-weight:500}
 .steps{list-style:none;padding:0;margin:44px 0 0;display:grid;grid-template-columns:repeat(5,1fr);gap:22px}
@@ -291,6 +298,15 @@ footer a{color:var(--soft)}
  </div>
 </section>
 
+<section id="instagram" style="background:#fff;display:none">
+ <div class="wrap">
+  <span class="eyebrow">Instagram</span>
+  <h2>Latest from @nitourinc</h2>
+  <div class="igg" id="igGrid"></div>
+  <p style="margin-top:26px"><a class="btn ghost" href="https://www.instagram.com/nitourinc/" target="_blank" rel="noopener" style="color:var(--navy);border-color:var(--navy)">Follow @nitourinc on Instagram &rarr;</a></p>
+ </div>
+</section>
+
 <section id="request" style="background:#fff">
  <div class="wrap split" style="align-items:start">
   <div class="rv" id="contact">
@@ -355,6 +371,23 @@ footer a{color:var(--soft)}
  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+<script>
+(function(){
+ var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+ fetch('/ig.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(p){
+  if(!p||!p.length)return;
+  var g=document.getElementById('igGrid');
+  p.slice(0,8).forEach(function(x){
+   var a=document.createElement('a');a.href=x.link||'https://www.instagram.com/nitourinc/';a.target='_blank';a.rel='noopener';
+   var d=(x.tanggal||'').split('-');var dt=d.length==3?(+d[2]+' '+M[+d[1]-1]+' '+d[0]):'';
+   var img=document.createElement('img');img.src=x.gambar;img.alt=x.judul||'Nitour Instagram post';img.loading='lazy';img.width=720;img.height=900;
+   var s=document.createElement('span');s.textContent=x.judul||'';var sm=document.createElement('small');sm.textContent=dt;s.appendChild(sm);
+   a.appendChild(img);a.appendChild(s);g.appendChild(a);
+  });
+  document.getElementById('instagram').style.display='';
+ }).catch(function(){});
 })();
 </script>
 </body>
