@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Verifikasi Surat Resmi | Nitour Indo Inc.</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#14264A;--red:#C1272D;--light:#F7F6F2;--line:#DCE0E8;--body:#3F4A5C}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 Inter,Arial,sans-serif;color:#14213D;background:var(--light)}
+header{background:#fff;border-bottom:1px solid var(--line);padding:10px 18px}header img{height:42px;width:auto;display:block}
+main{max-width:640px;margin:0 auto;padding:36px 16px 48px}
+h1{font:800 30px/1.15 Archivo,Arial,sans-serif;color:var(--navy);margin:0 0 8px}
+p{color:var(--body);margin:0 0 16px}a{color:var(--navy)}
+[hidden]{display:none!important}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:24px 0}
+.st{padding:18px 20px;color:#fff;background:#5B6474}
+.st b{display:block;font:700 21px/1.25 Archivo,Arial,sans-serif}
+.st.ok{background:#1E6B45}.st.wait{background:#8A5A00}.st.no{background:var(--red)}
+dl{margin:0;padding:6px 20px 14px}dl div{padding:11px 0;border-bottom:1px solid var(--line)}dl div:last-child{border:0}
+dt{font-size:13px;color:var(--body)}dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+form{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-top:24px}
+label{flex:1 1 220px;font-weight:600;font-size:14px;color:var(--navy)}
+input{display:block;font:inherit;font-size:16px;padding:12px;margin-top:6px;border:1px solid #B8C2D0;border-radius:8px;width:100%}
+button{background:var(--red);color:#fff;border:0;border-radius:8px;padding:13px 22px;font:600 16px Inter,Arial,sans-serif;cursor:pointer}
+input:focus-visible,button:focus-visible{outline:3px solid #8FA6D1;outline-offset:2px}
+footer{text-align:center;color:var(--body);font-size:14px;padding:20px}
+</style>
+</head>
+<body>
+<header><a href="/"><img src="/img/logo.svg" alt="Nitour Indo Inc." width="189" height="42"></a></header>
+<main>
+ <h1>Verifikasi surat resmi</h1>
+ <p>Periksa status surat yang diterbitkan Nitour Indo Inc. Pindai QR pada surat atau masukkan kodenya.</p>
+ <noscript><p>Halaman ini memerlukan JavaScript. Untuk verifikasi, hubungi operation@nitourinc.com.</p></noscript>
+ <section class="box" id="res" aria-live="polite" hidden><div class="st" id="st"><b id="sT"></b><span id="sD"></span></div><dl id="dl"></dl></section>
+ <p id="cmp" hidden>Cocokkan data ini dengan surat yang Anda pegang. Jika ada yang berbeda, jangan gunakan surat tersebut dan hubungi kami.</p>
+ <form id="f"><label>Kode surat<input id="k" required autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="40"></label><button>Periksa</button></form>
+ <p style="margin-top:28px">Butuh konfirmasi langsung? Email <a href="mailto:operation@nitourinc.com">operation@nitourinc.com</a> atau WhatsApp <a href="https://wa.me/6281513139903">+62 815-1313-9903</a>.</p>
+</main>
+<footer>© 2026 Nitour Indo Inc. · <a href="/">nitourinc.com</a></footer>
+<script>
+(function(){
+ var $=function(i){return document.getElementById(i)},B=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+ function tgl(d){var p=(d||'').split('-');return p.length===3?+p[2]+' '+B[p[1]-1]+' '+p[0]:''}
+ function show(c,t,d,rows){$('res').hidden=false;$('st').className='st '+c;$('sT').textContent=t;$('sD').textContent=d;$('dl').textContent='';$('dl').hidden=!rows;$('cmp').hidden=!rows;
+  (rows||[]).forEach(function(r){var w=document.createElement('div'),a=document.createElement('dt'),b=document.createElement('dd');a.textContent=r[0];b.textContent=r[1]||'Belum ditetapkan';w.append(a,b);$('dl').append(w)})}
+ function cek(k){k=k.trim().toLowerCase();$('k').value=k;
+  if(!/^[a-z0-9-]{4,40}$/.test(k)){show('no','Kode tidak valid','Periksa kembali kode pada surat.');return}
+  show('','Memeriksa…','');
+  fetch('/legaldata/'+k+'.json',{cache:'no-store'}).then(function(r){if(r.status===404)return null;if(!r.ok)throw 0;return r.json()}).then(function(j){
+   if(!j){show('no','Surat tidak terdaftar','Kode ini tidak ada dalam daftar surat kami.');return}
+   var now=new Date(Date.now()+7*36e5).toISOString().slice(0,10),s=j.status,lengkap=j.number&&j.issued&&j.validFrom&&j.validTo,m;
+   if(s==='revoked')m=['no','Dicabut','Surat ini sudah tidak berlaku.'];
+   else if(s!=='active'||!lengkap)m=['wait','Draf, belum berlaku','Surat ini belum diterbitkan secara resmi dan belum dapat digunakan.'];
+   else if(now>j.validTo)m=['no','Masa berlaku habis','Surat ini sudah tidak berlaku.'];
+   else if(now<j.validFrom)m=['wait','Belum mulai berlaku','Berlaku mulai '+tgl(j.validFrom)+'.'];
+   else m=['ok','Terdaftar dan berlaku','Surat ini diterbitkan oleh Nitour Indo Inc.'];
+   show(m[0],m[1],m[2],[['Jenis surat',j.title],['Nomor surat',j.number],['Pemberi kuasa',j.from],['Penerima kuasa',j.to],['Perihal',j.subject],['Tanggal terbit',tgl(j.issued)],['Masa berlaku',j.validFrom&&j.validTo?tgl(j.validFrom)+' sampai '+tgl(j.validTo):''],['Kode surat',k]]);
+  }).catch(function(){show('','Tidak dapat memeriksa','Koneksi bermasalah. Coba lagi sebentar.')})}
+ $('f').addEventListener('submit',function(e){e.preventDefault();cek($('k').value)});
+ var c=(location.pathname.match(/^\/legalitation\/([^\/]+)/)||[])[1];if(c)cek(c);
+})();
+</script>
+</body>
+</html>

@@ -13,3 +13,8 @@
 /cdata/*
   X-Robots-Tag: noindex
   Cache-Control: no-store
+/legalitation*
+  X-Robots-Tag: noindex
+/legaldata/*
+  X-Robots-Tag: noindex
+  Cache-Control: no-store
