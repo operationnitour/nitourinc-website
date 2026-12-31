@@ -58,7 +58,7 @@ footer{text-align:center;color:var(--body);font-size:14px;padding:20px}
    else if(now>j.validTo)m=['no','Masa berlaku habis','Surat ini sudah tidak berlaku.'];
    else if(now<j.validFrom)m=['wait','Belum mulai berlaku','Berlaku mulai '+tgl(j.validFrom)+'.'];
    else m=['ok','Terdaftar dan berlaku','Surat ini diterbitkan oleh Nitour Indo Inc.'];
-   show(m[0],m[1],m[2],[['Jenis surat',j.title],['Nomor surat',j.number],['Pemberi kuasa',j.from],['Penerima kuasa',j.to],['Perihal',j.subject],['Tanggal terbit',tgl(j.issued)],['Masa berlaku',j.validFrom&&j.validTo?tgl(j.validFrom)+' sampai '+tgl(j.validTo):''],['Kode surat',k]]);
+   show(m[0],m[1],m[2],[['Jenis surat',j.title],['Nomor surat',j.number],['Pemberi kuasa',j.from],['Penerima kuasa',j.to],['Perihal',j.subject],['Tanggal terbit',tgl(j.issued)],['Masa berlaku',(j.validity?'Hanya '+j.validity:'')+(j.validFrom&&j.validTo?(j.validity?' (':'')+tgl(j.validFrom)+' sampai '+tgl(j.validTo)+(j.validity?')':''):'')],['Kode surat',k]]);
   }).catch(function(){show('','Tidak dapat memeriksa','Koneksi bermasalah. Coba lagi sebentar.')})}
  $('f').addEventListener('submit',function(e){e.preventDefault();cek($('k').value)});
  var c=(location.pathname.match(/^\/legalitation\/([^\/]+)/)||[])[1];if(c)cek(c);
